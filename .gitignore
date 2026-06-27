@@ -1,0 +1,5 @@
+# Git – ignore sensitive and generated files
+.env
+data/
+backups/
+*.log

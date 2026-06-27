@@ -1,0 +1,42 @@
+version: "3.9"
+
+# ============================================================
+#  MT's Minecraft Server  -  docker-compose.yml
+#  Image  : itzg/minecraft-server
+#  Type   : PAPER
+#  Port   : 25565 (TCP/UDP)
+#  RCON   : 25575 (internal only, used by rcon-cli)
+# ============================================================
+
+services:
+  minecraft:
+    image: itzg/minecraft-server:latest
+    container_name: mc-server
+    restart: unless-stopped
+
+    # ── Ports ──────────────────────────────────────────────────────────────
+    ports:
+      - "25565:25565"          # Minecraft Java Edition game port (TCP)
+      - "25565:25565/udp"      # Bedrock ping / UDP
+
+    # ── Persistent storage ─────────────────────────────────────────────────
+    # The ./data directory is NEVER automatically removed or reset.
+    # Rerunning docker compose up is therefore idempotent w.r.t. world data.
+    volumes:
+      - ./data:/data
+
+    # ── Environment variables loaded from .env ─────────────────────────────
+    env_file:
+      - .env
+
+    # ── Health-check via built-in mc-health utility ────────────────────────
+    healthcheck:
+      test: mc-health
+      start_period: 2m
+      interval: 30s
+      retries: 10
+      timeout: 10s
+
+    # ── Allow attaching to the server console ──────────────────────────────
+    stdin_open: true
+    tty: true
