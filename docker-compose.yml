@@ -1,5 +1,3 @@
-version: "3.9"
-
 # ============================================================
 #  MT's Minecraft Server  -  docker-compose.yml
 #  Image  : itzg/minecraft-server
